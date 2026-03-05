@@ -1,0 +1,157 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>EnglishBloom — Learn & Grow</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <div class="logo">English<span>Bloom</span></div>
+  <div class="score-badge">⭐ <span id="totalScore">0</span> pts</div>
+</nav>
+<main>
+  <div class="section active" id="home">
+    <div class="hero">
+      <h1>Learn English<br>with <em>Confidence</em></h1>
+      <p>Vocabulary, grammar, quizzes, and an AI tutor — everything you need to master English in one place.</p>
+      <button class="btn-primary" onclick="switchTab('vocab')">Start Learning →</button>
+    </div>
+    <div class="streak-row">
+      <div class="stat-pill"><span>🔥</span> <span id="streakCount">0</span> streak</div>
+      <div class="stat-pill"><span>✅</span> <span id="quizDone">0</span> quizzes</div>
+      <div class="stat-pill"><span>📚</span> <span id="wordsLearned">0</span> words</div>
+    </div>
+    <div class="module-grid">
+      <div class="module-card" onclick="switchTab('vocab')">
+        <div class="module-icon">📖</div>
+        <h3>Vocabulary</h3>
+        <p>Learn new words with definitions and examples</p>
+      </div>
+      <div class="module-card" onclick="switchTab('quiz')">
+        <div class="module-icon">🎯</div>
+        <h3>Quiz</h3>
+        <p>Test your knowledge with multiple choice</p>
+      </div>
+      <div class="module-card" onclick="switchTab('grammar')">
+        <div class="module-icon">📝</div>
+        <h3>Grammar</h3>
+        <p>Master rules with fill-in-the-blank exercises</p>
+      </div>
+      <div class="module-card" onclick="switchTab('chat')">
+        <div class="module-icon">🤖</div>
+        <h3>AI Tutor</h3>
+        <p>Ask anything — your personal English coach</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="vocab">
+    <div class="section-title">📖 Vocabulary</div>
+    <div class="section-desc">Browse word cards and build your vocabulary.</div>
+    <div class="word-card">
+      <div class="word-display" id="vocabWord">Eloquent</div>
+      <div class="word-type" id="vocabType">adjective</div>
+      <div class="word-meaning" id="vocabMeaning">Fluent or persuasive in speaking or writing.</div>
+      <div class="word-example" id="vocabExample">"She gave an eloquent speech that moved the entire audience."</div>
+    </div>
+    <div class="word-controls">
+      <button class="btn-outline" onclick="prevWord()">← Prev</button>
+      <button class="btn-outline" onclick="markLearned()">✅ Learned</button>
+      <button class="btn-outline" onclick="nextWord()">Next →</button>
+    </div>
+    <div style="text-align:center; color:#8b949e; font-size:0.83rem; margin-top:1rem;">
+      Word <span id="wordIndex">1</span> of <span id="wordTotal">10</span>
+    </div>
+  </div>
+
+  <div class="section" id="quiz">
+    <div class="section-title">🎯 Quiz Time</div>
+    <div class="section-desc">Choose the correct answer for each question.</div>
+    <div class="quiz-progress">
+      <span>Question <span id="qNum">1</span> of <span id="qTotal">8</span></span>
+      <span>Score: <span id="qScore">0</span></span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="qProgress" style="width:12.5%"></div></div>
+    <div class="quiz-question" id="quizQ"></div>
+    <div class="quiz-subtitle" id="quizSub"></div>
+    <div class="options-grid" id="optionsGrid"></div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="result-banner" id="quizResult">
+      <h3 id="resultTitle">🎉 Quiz Complete!</h3>
+      <p id="resultMsg"></p>
+      <button class="btn-primary" style="margin-top:1rem" onclick="restartQuiz()">Try Again</button>
+    </div>
+    <button class="btn-outline" id="nextQBtn" onclick="nextQuestion()" style="display:none; margin-top:0.5rem;">Next Question →</button>
+  </div>
+
+  <div class="section" id="grammar">
+    <div class="section-title">📝 Grammar</div>
+    <div class="section-desc">Learn the rules, then practice with fill-in-the-blank exercises.</div>
+    <div class="grammar-card">
+      <h3>Present Perfect Tense</h3>
+      <div class="grammar-rule">
+        <strong>Structure:</strong> Subject + <em style="color:#60a5fa">have/has</em> + past participle<br><br>
+        Use this tense for actions that happened at an unspecified time, or that started in the past and continue now.
+      </div>
+      <ul class="grammar-examples">
+        <li><span>I have visited</span> Paris three times.</li>
+        <li><span>She has worked</span> here since 2018.</li>
+        <li><span>They have never eaten</span> sushi before.</li>
+      </ul>
+    </div>
+    <div class="grammar-card">
+      <h3>Fill in the Blanks</h3>
+      <div id="fillExercises"></div>
+      <div style="display:flex; gap:0.5rem; margin-top:1rem; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="checkFills()">Check Answers</button>
+        <button class="btn-outline" onclick="resetFills()">Reset</button>
+      </div>
+    </div>
+    <div class="grammar-card">
+      <h3>Articles: A / An / The</h3>
+      <div class="grammar-rule">
+        Use <strong style="color:#f0c040">A</strong> before consonant sounds.<br>
+        Use <strong style="color:#f0c040">An</strong> before vowel sounds.<br>
+        Use <strong style="color:#f0c040">The</strong> for something specific or already mentioned.
+      </div>
+      <ul class="grammar-examples">
+        <li>I saw <span>a dog</span> in the park.</li>
+        <li>She is <span>an engineer</span>.</li>
+        <li><span>The dog</span> I saw was very friendly.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="chat">
+    <div class="section-title">🤖 AI English Tutor</div>
+    <div class="section-desc">Ask your AI tutor anything about English.</div>
+    <div class="api-notice" id="apiNotice">⚠️ Enter your Anthropic API key below. Get one free at <strong>console.anthropic.com</strong></div>
+    <input class="api-key-input" id="apiKeyInput" type="password" placeholder="Paste your API key here (sk-ant-...)">
+    <div class="chat-prompts">
+      <button class="chat-prompt-btn" onclick="setPrompt('Explain the difference between past simple and present perfect')">Past simple vs present perfect</button>
+      <button class="chat-prompt-btn" onclick="setPrompt('Give me 5 common English idioms with examples')">Common idioms</button>
+      <button class="chat-prompt-btn" onclick="setPrompt('Help me practice a conversation at a restaurant in English')">Restaurant dialogue</button>
+    </div>
+    <div class="chat-box" id="chatBox">
+      <div class="chat-msg ai">👋 Hello! I'm your AI English tutor. Ask me anything!</div>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" placeholder="Ask anything in English..." onkeydown="if(event.key==='Enter') sendChat()">
+      <button class="chat-send" id="chatSendBtn" onclick="sendChat()">Send</button>
+    </div>
+  </div>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="switchTab('home')"><span class="nav-icon">🏠</span>Home</button>
+  <button class="nav-item" id="nav-vocab" onclick="switchTab('vocab')"><span class="nav-icon">📖</span>Vocab</button>
+  <button class="nav-item" id="nav-quiz" onclick="switchTab('quiz')"><span class="nav-icon">🎯</span>Quiz</button>
+  <button class="nav-item" id="nav-grammar" onclick="switchTab('grammar')"><span class="nav-icon">📝</span>Grammar</button>
+  <button class="nav-item" id="nav-chat" onclick="switchTab('chat')"><span class="nav-icon">🤖</span>AI Tutor</button>
+</nav>
+<script src="script.js"></script>
+</body>
+</html>
